@@ -1,0 +1,74 @@
+#intro-screen{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+z-index:9999;
+animation:introFade 2.5s forwards;
+}
+
+@keyframes introFade{
+
+0%{
+opacity:1;
+}
+
+80%{
+opacity:1;
+}
+
+100%{
+opacity:0;
+visibility:hidden;
+}
+
+}
+.team-card{
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.team-card:hover{
+  transform: translateY(-6px);
+  box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+}
+
+.team-photo{
+  border: 4px solid #FFCB05; /* CSK yellow ring */
+}
+
+.team-card:hover .team-photo{
+  border-color:#F15A22; /* hover पर orange */
+}
+:root{
+--csk-yellow:#FFCB05;
+--csk-blue:#1C4FA1;
+--csk-orange:#F15A22;
+}
+
+.section-title{
+font-family:'Roboto Condensed',sans-serif;
+font-size:2.2rem;
+color:var(--csk-blue);
+margin-bottom:40px;
+}
+
+.card{
+background:white;
+border-radius:10px;
+box-shadow:0 6px 18px rgba(0,0,0,0.08);
+transition:all .3s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+
+.btn-primary{
+background:var(--csk-yellow);
+color:var(--csk-blue);
+padding:10px 20px;
+font-weight:600;
+border-radius:6px;
+}

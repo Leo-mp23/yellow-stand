@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>The Yellow Stand</title>
+
+<link rel="icon" href="images/favicon.png">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Roboto+Condensed:wght@700&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+</head>
+
+
+<body class="bg-white text-gray-900 font-[Poppins]">
+
+
+<!-- INTRO SCREEN -->
+
+<div id="intro-screen"
+class="fixed inset-0 bg-[#FFCB05] flex flex-col items-center justify-center z-50">
+
+<img src="images/intro-logo.png" class="w-32 mb-6">
+
+<h1 class="text-[#1C4FA1] text-4xl font-bold"
+style="font-family:'Roboto Condensed',sans-serif;">
+
+THE YELLOW STAND
+
+</h1>
+
+<p class="text-[#F15A22] tracking-[4px] mt-3 text-sm">
+WHISTLE PODU
+</p>
+
+</div>
+
+
+
+<!-- NAVBAR -->
+
+<nav class="bg-[#FFCB05] border-b-4 border-[#1C4FA1]">
+
+<div class="max-w-6xl mx-auto flex justify-between items-center p-4">
+
+<div class="flex items-center gap-3">
+
+<img src="images/logo-navbar.png" class="h-10">
+
+<span class="text-[#1C4FA1] text-xl font-bold"
+style="font-family:'Roboto Condensed',sans-serif;">
+
+THE YELLOW STAND
+
+</span>
+
+</div>
+
+
+<div class="hidden md:flex gap-8 text-[#1C4FA1] font-semibold text-sm">
+
+<a href="#videos">Videos</a>
+<a href="#squad">Squad</a>
+<a href="#gallery">Gallery</a>
+<a href="#live">Live</a>
+
+</div>
+
+
+<div class="flex gap-3">
+
+<span id="user-greeting" class="text-[#1C4FA1] font-semibold"></span>
+
+<button onclick="logoutUser()"
+id="logout-btn"
+class="bg-red-500 text-white px-4 py-2 text-sm hidden">
+
+Logout
+
+</button>
+
+<a href="login.html"
+id="login-link"
+class="bg-[#1C4FA1] text-white px-4 py-2 text-sm">
+Login
+</a>
+
+<a href="register.html"
+id="register-link"
+class="bg-[#F15A22] text-white px-4 py-2 text-sm font-semibold">
+Register
+</a>
+
+</div>
+
+</div>
+
+</nav>
+
+
+
+<!-- HERO -->
+
+<header class="py-24 px-4">
+
+<div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-16 items-start">
+
+<!-- LEFT -->
+
+<div>
+
+<img src="images/logo-hero.png" class="w-40 mb-6">
+
+<h1 class="text-6xl font-bold text-[#1C4FA1] leading-tight mb-6"
+style="font-family:'Roboto Condensed',sans-serif;">
+
+UNLEASH THE  
+<span class="text-[#FFCB05]">YELLOW</span> FURY
+
+</h1>
+
+<p class="text-gray-600 mb-8">
+
+The Yellow Stand is the community hub of the Yellow Army.
+Match updates, squad analysis, fan discussions and giveaways.
+
+</p>
+
+</div>
+
+
+<!-- RIGHT -->
+
+<div>
+
+<!-- TOP COUNTERS -->
+<div class="grid grid-cols-2 gap-6 mb-6">
+
+<!-- Members -->
+<div class="bg-white shadow-lg p-6 rounded text-center">
+
+<p class="text-sm text-gray-500">Members</p>
+
+<div id="member-count"
+class="text-4xl font-bold text-[#1C4FA1]">
+0
+</div>
+
+</div>
+
+<!-- YouTube -->
+<div class="bg-white shadow-lg p-6 rounded text-center">
+
+<p class="text-sm text-gray-500">YouTube</p>
+
+<div id="youtube-count"
+class="text-4xl font-bold text-red-600">
+0
+</div>
+
+</div>
+
+</div>
+
+
+<!-- TELEGRAM FULL WIDTH -->
+<div class="bg-white shadow-lg p-6 rounded text-center">
+
+<p class="text-sm uppercase text-gray-500 mb-4">
+Telegram Community
+</p>
+
+<img src="images/telegram.jpg" class="w-16 mx-auto mb-4">
+
+<p class="text-gray-600 mb-4">
+Join our Telegram community for live match updates, discussions and giveaways
+</p>
+
+<a href="https://t.me/theyellowstand" target="_blank"
+class="bg-[#229ED9] text-white px-6 py-2 rounded font-semibold">
+
+Join Now
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</header>
+
+<!-- VIDEOS -->
+<section id="videos" class="py-20 bg-[#F8F8F8]">
+
+<div class="max-w-6xl mx-auto px-4">
+
+<h2 class="text-4xl text-[#1C4FA1] mb-12"
+style="font-family:'Roboto Condensed',sans-serif;">
+
+LATEST VIDEOS
+
+</h2>
+
+<div id="youtube-videos" class="grid md:grid-cols-3 gap-8"></div>
+
+</div>
+
+</section>
+
+
+
+<!-- LIVE MATCH -->
+
+<section id="live" class="py-20 bg-[#F8F8F8]">
+
+<div class="max-w-4xl mx-auto text-center">
+
+<h2 class="text-4xl text-[#1C4FA1] mb-8"
+style="font-family:'Roboto Condensed',sans-serif;">
+
+LIVE MATCH CENTER
+
+</h2>
+
+<div class="bg-[#1C4FA1] text-white p-10 rounded">
+
+<p class="text-xl mb-4 font-semibold">
+
+CSK vs MI
+
+</p>
+
+<div class="flex flex-col md:flex-row justify-center gap-4">
+
+<a href="https://www.hotstar.com/in/sports/cricket"
+target="_blank"
+class="bg-[#FFCB05] text-[#1C4FA1] px-6 py-3 font-semibold rounded">
+
+Watch Live
+
+</a>
+
+<a href="https://www.cricbuzz.com/cricket-match/live-scores"
+target="_blank"
+class="bg-white text-[#1C4FA1] px-6 py-3 font-semibold rounded">
+
+Check Live Score
+
+</a>
+
+<a href="https://t.me/theyellowstand"
+target="_blank"
+class="bg-[#F15A22] px-6 py-3 rounded">
+
+Match Discussion
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="squad" class="py-20">
+
+<div class="max-w-6xl mx-auto px-4">
+
+<h2 class="text-4xl text-[#1C4FA1] mb-12"
+style="font-family:'Roboto Condensed',sans-serif;">
+
+CSK SQUAD
+
+</h2>
+
+<div class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+
+<!-- Player -->
+
+<div class="bg-white shadow rounded text-center p-5">
+<img src="images/ruturaj.png" class="w-28 h-28 mx-auto mb-4 rounded-full object-cover">
+<h3 class="font-semibold">Ruturaj Gaikwad</h3>
+<p class="text-sm text-gray-500">#31</p>
+<p class="text-sm text-[#F15A22]">Captain</p>
+</div>
+
+<div class="bg-white shadow rounded text-center p-5">
+<img src="images/dhoni.png" class="w-28 h-28 mx-auto mb-4 rounded-full object-cover">
+<h3 class="font-semibold">MS Dhoni</h3>
+<p class="text-sm text-gray-500">#7</p>
+<p class="text-sm text-[#F15A22]">WK-Batter</p>
+</div>
+
+<div class="bg-white shadow rounded text-center p-5">
+<img src="images/samson.png" class="w-28 h-28 mx-auto mb-4 rounded-full object-cover">
+<h3 class="font-semibold">Sanju Samson</h3>
+<p class="text-sm text-gray-500">#11</p>
+<p class="text-sm text-[#F15A22]">WK-Batter</p>
+</div>
+
+<div class="bg-white shadow rounded text-center p-5">
+<img src="images/dube.png" class="w-28 h-28 mx-auto mb-4 rounded-full object-cover">
+<h3 class="font-semibold">Shivam Dube</h3>
+<p class="text-sm text-gray-500">#25</p>
+<p class="text-sm text-[#F15A22]">All-rounder</p>
+</div>
+
+<div class="bg-white shadow rounded text-center p-5">
+<img src="images/prashant.png" class="w-28 h-28 mx-auto mb-4 rounded-full object-cover">
+<h3 class="font-semibold">Prashant Veer</h3>
+<p class="text-sm text-gray-500">#13</p>
+<p class="text-sm text-[#F15A22]">All-rounder</p>
+</div>
+
+<div class="bg-white shadow rounded text-center p-5">
+<img src="images/ghosh.png" class="w-28 h-28 mx-auto mb-4 rounded-full object-cover">
+<h3 class="font-semibold">Ramakrishna Ghosh</h3>
+<p class="text-sm text-gray-500">#8</p>
+<p class="text-sm text-[#F15A22]">All-rounder</p>
+</div>
+
+<div class="bg-white shadow rounded text-center p-5">
+<img src="images/kamboj.png" class="w-28 h-28 mx-auto mb-4 rounded-full object-cover">
+<h3 class="font-semibold">Anshul Kamboj</h3>
+<p class="text-sm text-gray-500">#47</p>
+<p class="text-sm text-[#F15A22]">All-rounder</p>
+</div>
+
+<div class="bg-white shadow rounded text-center p-5">
+<img src="images/mshort.png" class="w-28 h-28 mx-auto mb-4 rounded-full object-cover">
+<h3 class="font-semibold">Matthew Short</h3>
+<p class="text-sm text-gray-500">#2</p>
+<p class="text-sm text-[#F15A22]">All-rounder</p>
+</div>
+
+<div class="bg-white shadow rounded text-center p-5">
+<img src="images/foulkes.png" class="w-28 h-28 mx-auto mb-4 rounded-full object-cover">
+<h3 class="font-semibold">Zak Foulkes</h3>
+<p class="text-sm text-gray-500">#35</p>
+<p class="text-sm text-[#F15A22]">All-rounder</p>
+</div>
+
+<div class="bg-white shadow rounded text-center p-5">
+<img src="images/aman.png" class="w-28 h-28 mx-auto mb-4 rounded-full object-cover">
+<h3 class="font-semibold">Aman Hakim Khan</h3>
+<p class="text-sm text-gray-500">#23</p>
+<p class="text-sm text-[#F15A22]">All-rounder</p>
+</div>
+
+<div class="bg-white shadow rounded text-center p-5">
+<img src="images/brevis.png" class="w-28 h-28 mx-auto mb-4 rounded-full object-cover">
+<h3 class="font-semibold">Dewald Brevis</h3>
+<p class="text-sm text-gray-500">#12</p>
+<p class="text-sm text-[#F15A22]">Batter</p>
+</div>
+
+<div class="bg-white shadow rounded text-center p-5">
+<img src="images/kartik.png" class="w-28 h-28 mx-auto mb-4 rounded-full object-cover">
+<h3 class="font-semibold">Kartik Sharma</h3>
+<p class="text-sm text-gray-500">#26</p>
+<p class="text-sm text-[#F15A22]">WK-Batter</p>
+</div>
+
+<div class="bg-white shadow rounded text-center p-5">
+<img src="images/sarfaraz.png" class="w-28 h-28 mx-auto mb-4 rounded-full object-cover">
+<h3 class="font-semibold">Sarfaraz Khan</h3>
+<p class="text-sm text-gray-500">#97</p>
+<p class="text-sm text-[#F15A22]">Batter</p>
+</div>
+
+<div class="bg-white shadow rounded text-center p-5">
+<img src="images/ayush.png" class="w-28 h-28 mx-auto mb-4 rounded-full object-cover">
+<h3 class="font-semibold">Ayush Mhatre</h3>
+<p class="text-sm text-gray-500">#56</p>
+<p class="text-sm text-[#F15A22]">Opening Batter</p>
+</div>
+
+<div class="bg-white shadow rounded text-center p-5">
+<img src="images/urvil.png" class="w-28 h-28 mx-auto mb-4 rounded-full object-cover">
+<h3 class="font-semibold">Urvil Patel</h3>
+<p class="text-sm text-gray-500">#37</p>
+<p class="text-sm text-[#F15A22]">WK-Batter</p>
+</div>
+
+<div class="bg-white shadow rounded text-center p-5">
+<img src="images/noor.png" class="w-28 h-28 mx-auto mb-4 rounded-full object-cover">
+<h3 class="font-semibold">Noor Ahmad</h3>
+<p class="text-sm text-gray-500">#15</p>
+<p class="text-sm text-[#F15A22]">Bowler</p>
+</div>
+
+<div class="bg-white shadow rounded text-center p-5">
+<img src="images/khaleel.png" class="w-28 h-28 mx-auto mb-4 rounded-full object-cover">
+<h3 class="font-semibold">Khaleel Ahmed</h3>
+<p class="text-sm text-gray-500">#71</p>
+<p class="text-sm text-[#F15A22]">Bowler</p>
+</div>
+
+<div class="bg-white shadow rounded text-center p-5">
+<img src="images/chahar.png" class="w-28 h-28 mx-auto mb-4 rounded-full object-cover">
+<h3 class="font-semibold">Rahul Chahar</h3>
+<p class="text-sm text-gray-500">#17</p>
+<p class="text-sm text-[#F15A22]">Bowler</p>
+</div>
+
+<div class="bg-white shadow rounded text-center p-5">
+<img src="images/henry.png" class="w-28 h-28 mx-auto mb-4 rounded-full object-cover">
+<h3 class="font-semibold">Matt Henry</h3>
+<p class="text-sm text-gray-500">#24</p>
+<p class="text-sm text-[#F15A22]">Bowler</p>
+</div>
+
+<div class="bg-white shadow rounded text-center p-5">
+<img src="images/ellis.png" class="w-28 h-28 mx-auto mb-4 rounded-full object-cover">
+<h3 class="font-semibold">Nathan Ellis</h3>
+<p class="text-sm text-gray-500">#72</p>
+<p class="text-sm text-[#F15A22]">Bowler</p>
+</div>
+
+<div class="bg-white shadow rounded text-center p-5">
+<img src="images/hosein.png" class="w-28 h-28 mx-auto mb-4 rounded-full object-cover">
+<h3 class="font-semibold">Akeal Hosein</h3>
+<p class="text-sm text-gray-500">#21</p>
+<p class="text-sm text-[#F15A22]">Bowler</p>
+</div>
+
+<div class="bg-white shadow rounded text-center p-5">
+<img src="images/overton.png" class="w-28 h-28 mx-auto mb-4 rounded-full object-cover">
+<h3 class="font-semibold">Jamie Overton</h3>
+<p class="text-sm text-gray-500">#88</p>
+<p class="text-sm text-[#F15A22]">Bowler / All-rounder</p>
+</div>
+
+<div class="bg-white shadow rounded text-center p-5">
+<img src="images/gurjapneet.png" class="w-28 h-28 mx-auto mb-4 rounded-full object-cover">
+<h3 class="font-semibold">Gurjapneet Singh</h3>
+<p class="text-sm text-gray-500">#9</p>
+<p class="text-sm text-[#F15A22]">Bowler</p>
+</div>
+
+<div class="bg-white shadow rounded text-center p-5">
+<img src="images/gopal.png" class="w-28 h-28 mx-auto mb-4 rounded-full object-cover">
+<h3 class="font-semibold">Shreyas Gopal</h3>
+<p class="text-sm text-gray-500">#19</p>
+<p class="text-sm text-[#F15A22]">Bowler</p>
+</div>
+
+<div class="bg-white shadow rounded text-center p-5">
+<img src="images/mukesh.png" class="w-28 h-28 mx-auto mb-4 rounded-full object-cover">
+<h3 class="font-semibold">Mukesh Choudhary</h3>
+<p class="text-sm text-gray-500">#90</p>
+<p class="text-sm text-[#F15A22]">Bowler</p>
+</div>
+</div>
+
+</div>
+
+</section>
+
+<section id="gallery" class="py-20 bg-[#F8F8F8]">
+
+<div class="max-w-6xl mx-auto px-4">
+
+<h2 class="text-4xl text-[#1C4FA1] mb-12"
+style="font-family:'Roboto Condensed',sans-serif;">
+
+PHOTO GALLERY
+
+</h2>
+
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+
+<img src="images/gallery-1.jpg" class="rounded object-cover h-40 w-full">
+<img src="images/gallery-2.jpg" class="rounded object-cover h-40 w-full">
+<img src="images/gallery-3.jpg" class="rounded object-cover h-40 w-full">
+<img src="images/gallery-4.jpg" class="rounded object-cover h-40 w-full">
+
+</div>
+
+</div>
+
+</section>
+
+<section id="team" class="py-20">
+
+<div class="max-w-6xl mx-auto px-4">
+
+<h2 class="text-4xl text-[#1C4FA1] mb-12 text-center"
+style="font-family:'Roboto Condensed',sans-serif;">
+
+TYS TEAM
+
+</h2>
+
+<div class="grid md:grid-cols-3 gap-10">
+
+<div class="bg-white shadow rounded text-center p-6">
+<img src="images/mudit.png" class="w-28 h-28 mx-auto rounded-full mb-4">
+<h3 class="font-semibold">Mudit Singh</h3>
+<p class="text-[#F15A22] text-sm">Owner</p>
+</div>
+
+<div class="bg-white shadow rounded text-center p-6">
+<img src="images/adarsh.png" class="w-28 h-28 mx-auto rounded-full mb-4">
+<h3 class="font-semibold">Adarsh Singh</h3>
+<p class="text-[#F15A22] text-sm">Host</p>
+</div>
+
+<div class="bg-white shadow rounded text-center p-6">
+<img src="images/sid.png" class="w-28 h-28 mx-auto rounded-full mb-4">
+<h3 class="font-semibold">Sid Malhotra</h3>
+<p class="text-[#F15A22] text-sm">Insider</p>
+</div>
+
+<div class="bg-white shadow rounded text-center p-6">
+<img src="images/sahil.png" class="w-28 h-28 mx-auto rounded-full mb-4">
+<h3 class="font-semibold">Sahil Singh</h3>
+<p class="text-[#F15A22] text-sm">Head Admin & Co-Tech Head</p>
+</div>
+
+<div class="bg-white shadow rounded text-center p-6">
+<img src="images/krish.png" class="w-28 h-28 mx-auto rounded-full mb-4">
+<h3 class="font-semibold">Krish Yadav</h3>
+<p class="text-[#F15A22] text-sm">Manager & Co-Analyst</p>
+</div>
+
+<div class="bg-white shadow rounded text-center p-6">
+<img src="images/leo.png" class="w-28 h-28 mx-auto rounded-full mb-4">
+<h3 class="font-semibold">Leo</h3>
+<p class="text-[#F15A22] text-sm">Analyst & Tech Head</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer class="bg-[#1C4FA1] text-white py-10 text-center">
+
+<p>© 2026 The Yellow Stand | LEO</p>
+
+</footer>
+
+
+<!-- SCRIPTS -->
+
+<script>
+
+// Intro Screen
+window.onload = function(){
+
+setTimeout(function(){
+
+let intro = document.getElementById("intro-screen");
+
+if(intro){
+intro.style.display = "none";
+}
+
+},2000);
+
+}
+
+</script>
+
+
+<script>
+
+// Counter Animation Function
+function animateCounter(id,target){
+
+let element = document.getElementById(id);
+
+if(!element) return;
+
+let count = 0;
+let speed = Math.ceil(target / 100);
+
+let interval = setInterval(function(){
+
+count += speed;
+
+if(count >= target){
+count = target;
+clearInterval(interval);
+}
+
+element.innerText = count;
+
+},20);
+
+}
+
+// Members Counter ONLY
+let members = JSON.parse(localStorage.getItem("tys_members")) || [];
+
+animateCounter("member-count", members.length);
+
+
+
+</script>
+
+
+<script>
+
+// Login Greeting System
+
+let user = localStorage.getItem("tys_logged_user");
+
+let greeting = document.getElementById("user-greeting");
+
+let logoutBtn = document.getElementById("logout-btn");
+
+if(user){
+
+greeting.innerText = "Welcome " + user;
+
+if(logoutBtn){
+logoutBtn.style.display = "block";
+}
+
+}
+
+function logoutUser(){
+
+localStorage.removeItem("tys_logged_user");
+
+location.reload();
+
+}
+
+</script>
+
+
+<!-- YouTube Script -->
+<script src="js/youtube.js"></script>
+
+<script src="js/auth.js"></script>
+</body>
+</html>
