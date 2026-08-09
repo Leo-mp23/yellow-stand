@@ -1,73 +1,232 @@
-const API_KEY = "AIzaSyAjdagAeRdCygiPZWhOuCe-kB2CmwlRbME";
+// ==================================================
+// TYS YOUTUBE
+// ==================================================
+
+const API_KEY = "AIzaSyBYdxHyGlRo4CyRe0Fal1tSHh0caCr6Fgc";
+
 const CHANNEL_ID = "UCrOdynE15hFB5Cctt_G3YtQ";
 
-const container = document.getElementById("youtube-videos");
 
-fetch(`https://www.googleapis.com/youtube/v3/search?key=${API_KEY}&channelId=${CHANNEL_ID}&part=snippet,id&order=date&maxResults=3`)
-.then(response => response.json())
-.then(data => {
+// ==================================================
+// LATEST VIDEOS
+// ==================================================
 
-container.innerHTML = "";
+function loadLatestVideos() {
 
-data.items.forEach(item => {
+    const container =
+        document.getElementById("youtube-videos");
 
-if(item.id.videoId){
+    if (!container) {
+        return;
+    }
 
-container.innerHTML += `
 
-<a href="https://www.youtube.com/watch?v=${item.id.videoId}" target="_blank">
+    fetch(
+        `https://www.googleapis.com/youtube/v3/search?` +
+        `key=${API_KEY}` +
+        `&channelId=${CHANNEL_ID}` +
+        `&part=snippet,id` +
+        `&order=date` +
+        `&maxResults=3`
+    )
 
-<div class="bg-white border p-4 hover:shadow-lg transition relative">
+    .then(response => response.json())
 
-<img src="${item.snippet.thumbnails.high.url}" class="mb-4 rounded">
+    .then(data => {
 
-<div class="absolute inset-0 flex items-center justify-center opacity-0 hover:opacity-100 transition">
+        if (!data.items) {
 
-<div class="bg-black text-white px-3 py-1 rounded">
-▶ Play
-</div>
+            console.log(
+                "YouTube videos unavailable",
+                data
+            );
 
-</div>
+            return;
+        }
 
-<h3 class="font-semibold text-sm">
-${item.snippet.title}
-</h3>
 
-</div>
+        container.innerHTML = "";
 
-</a>
 
-`;
+        data.items.forEach(item => {
+
+            if (!item.id.videoId) {
+                return;
+            }
+
+
+            const videoId =
+                item.id.videoId;
+
+            const title =
+                item.snippet.title;
+
+            const thumbnail =
+                item.snippet.thumbnails.high.url;
+
+
+            container.innerHTML += `
+
+                <a
+                    href="https://www.youtube.com/watch?v=${videoId}"
+                    target="_blank"
+                    class="group bg-white rounded-lg shadow-md
+                    overflow-hidden hover:shadow-xl transition">
+
+                    <img
+                        src="${thumbnail}"
+                        alt="${title}"
+                        class="w-full h-52 object-cover
+                        group-hover:scale-105 transition duration-500">
+
+                    <div class="p-5">
+
+                        <p class="text-xs uppercase
+                        tracking-wider text-[#F15A22] mb-2">
+
+                            The Yellow Stand
+
+                        </p>
+
+                        <h3
+                            class="font-semibold text-gray-800
+                            line-clamp-2">
+
+                            ${title}
+
+                        </h3>
+
+                    </div>
+
+                </a>
+
+            `;
+
+        });
+
+    })
+
+    .catch(error => {
+
+        console.log(
+            "YouTube Videos Error:",
+            error
+        );
+
+    });
 
 }
 
-});
 
-})
-.catch(error => console.log("YouTube Error:", error));
+
+// ==================================================
 // SUBSCRIBER COUNT
+// ==================================================
 
-fetch(`https://www.googleapis.com/youtube/v3/channels?part=statistics&id=${CHANNEL_ID}&key=${API_KEY}`)
-.then(res => res.json())
-.then(data => {
+function loadSubscriberCount() {
 
-let subs = data.items[0].statistics.subscriberCount;
+    const counter =
+        document.getElementById("youtube-count");
 
-// format (10000 → 10K)
-function formatSubs(num){
+    if (!counter) {
+        return;
+    }
 
-if(num >= 1000000){
-return (num/1000000).toFixed(1) + "M";
+
+    fetch(
+        `https://www.googleapis.com/youtube/v3/channels?` +
+        `part=statistics` +
+        `&id=${CHANNEL_ID}` +
+        `&key=${API_KEY}`
+    )
+
+    .then(response => response.json())
+
+    .then(data => {
+
+        if (
+            !data.items ||
+            !data.items.length
+        ) {
+
+            console.log(
+                "YouTube subscriber data unavailable",
+                data
+            );
+
+            return;
+        }
+
+
+        const statistics =
+            data.items[0].statistics;
+
+
+        const subscribers =
+            Number(
+                statistics.subscriberCount
+            );
+
+
+        counter.innerText =
+            formatSubscribers(subscribers);
+
+    })
+
+    .catch(error => {
+
+        console.log(
+            "YouTube Subscriber Error:",
+            error
+        );
+
+    });
+
 }
 
-if(num >= 1000){
-return (num/1000).toFixed(1) + "K";
+
+
+// ==================================================
+// FORMAT SUBSCRIBERS
+// ==================================================
+
+function formatSubscribers(number) {
+
+    if (number >= 1000000) {
+
+        return (
+            number / 1000000
+        ).toFixed(1) + "M";
+
+    }
+
+
+    if (number >= 1000) {
+
+        return (
+            number / 1000
+        ).toFixed(1) + "K";
+
+    }
+
+
+    return number.toString();
+
 }
 
-return num;
 
-}
 
-document.getElementById("youtube-count").innerText = formatSubs(subs);
+// ==================================================
+// START YOUTUBE
+// ==================================================
 
-});
+document.addEventListener(
+    "DOMContentLoaded",
+    function () {
+
+        loadLatestVideos();
+
+        loadSubscriberCount();
+
+    }
+);
